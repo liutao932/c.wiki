@@ -16,17 +16,6 @@ if (CPA_STATUS_SUCCESS == status)
 #define CPA_STATUS_UNSUPPORTED (-6)
 
 
-解决方案：
-第一步：先确定当前使用的证书是debug还是production，默认是production
-#ifdef KPT_USE_DEBUG_KEY
-#define ROOT_CERT "DEBUG_KPT_RootCA_RSA3K.pem"
-#else
-#define ROOT_CERT "KPT_RootCA_RSA3K.pem" //默认
-#endif
-第二步：修改证书为debug版本
-在sample_code.tar.bz解压，修改build.sh，在build.sh中加入export KPT_USE_DEBUG_KEY=1
-第三步：
-测试
 /**<
 *  @ingroup cpa_BaseDataTypes
 *  The function is not supported, at least not with the specific
@@ -57,3 +46,14 @@ CpaStatus cpaCyKptQueryDeviceCredentials(
     }
 
 pDevCredential这个参数传进去结果为假，说明这个设备证书不可用
+解决方案：
+第一步：先确定当前使用的证书是debug还是production，默认是production
+#ifdef KPT_USE_DEBUG_KEY
+#define ROOT_CERT "DEBUG_KPT_RootCA_RSA3K.pem"
+#else
+#define ROOT_CERT "KPT_RootCA_RSA3K.pem" //默认
+#endif
+第二步：修改证书为debug版本
+在sample_code.tar.bz解压，修改build.sh，在build.sh中加入export KPT_USE_DEBUG_KEY=1
+第三步：
+测试
